@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - run: bundle exec rubocop
+      - name: Build the gem
+        run: |
+          gem build consentiq.gemspec
+          gem specification consentiq-*.gem files
+
+  tests:
+    name: tests (Ruby ${{ matrix.ruby }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.1', '3.2', '3.3', '3.4', '4.0', '4.1']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: iqworksai/consentiq-sdk-tests
+          ref: 35a99ba534ea0bdd4eb86b3a97a6fc0eac762b2d # v0.1.0
+          path: consentiq-sdk-tests
+          persist-credentials: false
+      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - run: bundle exec rake test
+      - name: The vector test fails on a wrong expected value
+        if: matrix.ruby == '3.4'
+        run: |
+          jq '.identityToken.sign[0].expected |= (.[:-1] + (if endswith("0") then "1" else "0" end))' \
+            consentiq-sdk-tests/vectors/vectors.json > "$RUNNER_TEMP/broken-vectors.json"
+          if CONSENTIQ_SDK_VECTORS="$RUNNER_TEMP/broken-vectors.json" bundle exec ruby -Ilib -Itest test/vectors_test.rb; then
+            echo "The vector test passed against a broken vector" >&2
+            exit 1
+          fi
+
+  test:
+    if: always()
+    needs: [lint, tests]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        env:
+          LINT: ${{ needs.lint.result }}
+          TESTS: ${{ needs.tests.result }}
+        run: |
+          echo "lint: $LINT, tests: $TESTS"
+          test "$LINT" = success && test "$TESTS" = success
