@@ -40,11 +40,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Switch ref to the v0.1.0 tag once consentiq-sdk-tests publishes it.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: iqworksai/consentiq-sdk-tests
-          ref: 580ae2818dc65ccea783eba52d450df361274923
+          ref: 35a99ba534ea0bdd4eb86b3a97a6fc0eac762b2d # v0.1.0
           path: consentiq-sdk-tests
           persist-credentials: false
       - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0

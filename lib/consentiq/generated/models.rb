@@ -333,7 +333,7 @@ module ConsentIQ
       attr_reader :sent_at
       attr_reader :source
       attr_reader :type
-      # The webhook contract version, 2026-09-10 today.
+      # The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
       attr_reader :version
       # Fields the spec does not name, kept as received.
       attr_reader :additional_properties
@@ -978,7 +978,7 @@ module ConsentIQ
       attr_reader :sent_at
       attr_reader :source
       attr_reader :type
-      # The webhook contract version, 2026-09-10 today.
+      # The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
       attr_reader :version
       # Fields the spec does not name, kept as received.
       attr_reader :additional_properties
@@ -1327,7 +1327,7 @@ module ConsentIQ
       attr_reader :source
       # The event type. Kept a string so a receiver built today still parses an event type added later.
       attr_reader :type
-      # The webhook contract version, 2026-09-10 today.
+      # The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
       attr_reader :version
       # Fields the spec does not name, kept as received.
       attr_reader :additional_properties
@@ -1547,7 +1547,7 @@ module ConsentIQ
       attr_reader :sent_at
       attr_reader :source
       attr_reader :type
-      # The webhook contract version, 2026-09-10 today.
+      # The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
       attr_reader :version
       # Fields the spec does not name, kept as received.
       attr_reader :additional_properties
@@ -1627,7 +1627,7 @@ module ConsentIQ
       attr_reader :sent_at
       attr_reader :source
       attr_reader :type
-      # The webhook contract version, 2026-09-10 today.
+      # The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
       attr_reader :version
       # Fields the spec does not name, kept as received.
       attr_reader :additional_properties
@@ -1707,7 +1707,7 @@ module ConsentIQ
       attr_reader :sent_at
       attr_reader :source
       attr_reader :type
-      # The webhook contract version, 2026-09-10 today.
+      # The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
       attr_reader :version
       # Fields the spec does not name, kept as received.
       attr_reader :additional_properties
@@ -1787,7 +1787,7 @@ module ConsentIQ
       attr_reader :sent_at
       attr_reader :source
       attr_reader :type
-      # The webhook contract version, 2026-09-10 today.
+      # The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
       attr_reader :version
       # Fields the spec does not name, kept as received.
       attr_reader :additional_properties
@@ -1867,7 +1867,7 @@ module ConsentIQ
       attr_reader :sent_at
       attr_reader :source
       attr_reader :type
-      # The webhook contract version, 2026-09-10 today.
+      # The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
       attr_reader :version
       # Fields the spec does not name, kept as received.
       attr_reader :additional_properties
@@ -2066,7 +2066,7 @@ module ConsentIQ
       attr_reader :source
       # The event type. Kept a string so a receiver built today still parses an event type added later.
       attr_reader :type
-      # The webhook contract version, 2026-09-10 today.
+      # The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
       attr_reader :version
       # Fields the spec does not name, kept as received.
       attr_reader :additional_properties
