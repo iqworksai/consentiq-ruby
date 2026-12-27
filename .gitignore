@@ -1,0 +1,9 @@
+/.bundle/
+/vendor/
+/pkg/
+/doc/
+/.yardoc/
+/coverage/
+*.gem
+Gemfile.lock
+/consentiq-sdk-tests
