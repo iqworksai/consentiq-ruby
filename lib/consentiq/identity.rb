@@ -16,16 +16,26 @@ module ConsentIQ
     E164 = /\A\+[1-9]\d{7,14}\z/
     EMAIL = /\A[^#{JS_SPACE}@]+@[^#{JS_SPACE}@]+\.[^#{JS_SPACE}@]+\z/
     EMAIL_MAX_LENGTH = 254
-    EDGE_SPACE = /\A[#{JS_SPACE}]+|[#{JS_SPACE}]+\z/
+    NOT_SPACE = /[^#{JS_SPACE}]/
     CAPITAL_SIGMA = "\u03A3"
     FINAL_SIGMA = "\u03C2"
 
     module_function
 
+    # String.prototype.trim. It looks for the first and last character that is not a space instead of
+    # matching /[space]+\z/, which takes quadratic time on a long run of spaces in the middle of a string
+    # on Ruby 3.1 (60,000 tabs took 25 seconds). The webhook signature header goes through this before
+    # it is verified.
+    def trim(text)
+      first = text.index(NOT_SPACE)
+      first ? text[first..text.rindex(NOT_SPACE)] : text[0, 0]
+    end
+
     def normalize(identifier)
-      trimmed = utf8(identifier).gsub(EDGE_SPACE, '')
+      trimmed = trim(utf8(identifier))
       if trimmed.include?('@')
-        # JavaScript counts UTF-16 code units, so a character outside the BMP counts twice.
+        # JavaScript counts UTF-16 code units, so a character outside the BMP counts twice. The length
+        # check comes first: it caps the backtracking EMAIL can do on a domain with many dots.
         if trimmed.encode(Encoding::UTF_16LE).bytesize / 2 > EMAIL_MAX_LENGTH || !EMAIL.match?(trimmed)
           raise ArgumentError, 'An email must be a single address such as person@example.com'
         end
