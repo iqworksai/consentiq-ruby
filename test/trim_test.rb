@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require_relative 'test_helper'
-require 'benchmark'
 
 class TrimTest < Minitest::Test
   SECRET = 'whsec_test'
@@ -12,6 +11,13 @@ class TrimTest < Minitest::Test
 
   def trim(text)
     ConsentIQ::Identity.trim(text)
+  end
+
+  # Seconds the block took. Benchmark is not a default gem from Ruby 4.0.
+  def seconds
+    start = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    yield
+    Process.clock_gettime(Process::CLOCK_MONOTONIC) - start
   end
 
   def test_trims_what_javascript_trims
@@ -35,19 +41,19 @@ class TrimTest < Minitest::Test
   end
 
   def test_a_long_run_of_spaces_in_an_identifier_is_quick
-    seconds = Benchmark.realtime do
+    took = seconds do
       assert_raises(ArgumentError) { ConsentIQ.normalize_identifier(SPACES) }
     end
-    assert_operator seconds, :<, 1, 'normalize_identifier took too long on a long run of spaces'
+    assert_operator took, :<, 1, 'normalize_identifier took too long on a long run of spaces'
   end
 
   def test_a_long_run_of_spaces_in_the_signature_header_is_quick
-    seconds = Benchmark.realtime do
+    took = seconds do
       error = assert_raises(ConsentIQ::WebhookVerificationError) do
         ConsentIQ.verify_webhook('{}', { 'x-iqworks-signature' => "t=#{NOW},v1=#{SPACES}" }, SECRET, now: NOW)
       end
       assert_equal ConsentIQ::WebhookVerificationFailure::MALFORMED_SIGNATURE, error.reason
     end
-    assert_operator seconds, :<, 1, 'verify_webhook took too long on a long run of spaces'
+    assert_operator took, :<, 1, 'verify_webhook took too long on a long run of spaces'
   end
 end
