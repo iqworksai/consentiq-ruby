@@ -53,8 +53,8 @@ module ConsentIQ
         eq = piece.index('=')
         next if eq.nil? || eq.zero?
 
-        key = piece[0...eq].gsub(Identity::EDGE_SPACE, '')
-        value = piece[(eq + 1)..].gsub(Identity::EDGE_SPACE, '')
+        key = Identity.trim(piece[0...eq])
+        value = Identity.trim(piece[(eq + 1)..])
         timestamp = value if key == 't'
         candidates << value.downcase if key == 'v1' && CANDIDATE.match?(value)
       end
